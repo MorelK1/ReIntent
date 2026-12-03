@@ -1,0 +1,3892 @@
+[
+  {
+    "id": "ARVR-000023",
+    "intent": "Going forward, the Object Recognition Flow is expected to complete end to end in 480 milliseconds or less.",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "The current configuration of the Object Recognition Flow already satisfies the updated requirement of completing end to end in 480 milliseconds or less, with a current latency of 473ms. This is within the requested target, leaving a margin of 7ms. As a result, no reconfiguration is needed, and the existing placement remains in place.",
+    "context": {
+      "requirements": [],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 480,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  },
+  {
+    "id": "ARVR-000420",
+    "intent": "As floors: 2.5 GB of memory for C2 and 6.5 vCPUs for the scene-context step.",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "You requested to ensure that the Object Recognition service has at least 2.5 GB of memory and the Scene Processing service has at least 6.5 vCPUs. The current configuration already satisfies these requirements, as the edge node N4 has 3.5 GB of free memory, which is more than the 2.5 GB required for the Object Recognition service, and the cloud node N6 has 9.5 vCPUs available, exceeding the 6.5 vCPUs needed for the Scene Processing service. Since the existing placement meets the updated requirements, no reconfiguration is necessary. The current configuration remains in place, with no changes to the service placements.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 4.28,
+          "requested_value": 6.5,
+          "unit": "vCPU"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 2.17,
+          "requested_value": 2.5,
+          "unit": "GB"
+        }
+      ],
+      "flows": [],
+      "placement": [
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  },
+  {
+    "id": "ARVR-000389",
+    "intent": "The object-identification module and the stage that only the AR chain includes both need more CPU: 4.5 vCPUs and 4500 millicores respectively, as minimums.",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "You requested to increase the CPU allocation for the Object Recognition service and the AR Rendering service to at least 4.5 vCPUs and 4500 millicores, respectively. However, our analysis shows that the current configuration already satisfies these updated requirements. The edge node N4, where these services are currently placed, has a CPU usage of 9 out of 9 vCPUs, but since no reconfiguration is required, this means that the services are already receiving the necessary CPU resources. As a result, no changes will be made to the current placement, and the existing configuration will remain in place.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.22,
+          "requested_value": 4.5,
+          "unit": "vCPU"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.36,
+          "requested_value": 4.5,
+          "unit": "vCPU"
+        }
+      ],
+      "flows": [],
+      "placement": [
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N4"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  },
+  {
+    "id": "ARVR-000228",
+    "intent": "Shorter end-to-end budgets, the Object Recognition Flow at 398 ms and the overlay pipeline from camera to display at 438 ms, plus 10500 millicores or more for the AR elements renderer and 5 GB or more of memory for C2.",
+    "decision": "INFEASIBLE -- no placement satisfies every requirement.",
+    "explanation": "You requested shorter end-to-end budgets for the Object Recognition Flow and the overlay pipeline from camera to display, as well as increased resources for the AR elements renderer and the Object Recognition service. Specifically, you asked for the Object Recognition Flow to be at 398 ms, the overlay pipeline at 438 ms, 10.5 vCPU or more for the AR elements renderer, and 5 GB or more of memory for the Object Recognition service.\n\nThe current configuration does not satisfy these updated requirements. The current latency for the Object Recognition Flow is 473 ms, exceeding the requested 398 ms, and the current latency for the AR Rendering Flow is 482 ms, exceeding the requested 438 ms. Additionally, the edge node N4 is currently overutilized, with 13.7 vCPU used out of 9 available.\n\nA new configuration was searched for to satisfy the updated requirements, but unfortunately, no configuration was found that satisfies all of the requirements. The main reason for this is that the requested latency of 438 ms for the AR Rendering Flow cannot be met. The other requirements, including the latency for the Object Recognition Flow, the CPU for the AR Rendering service, and the memory for the Object Recognition service, are not part of the infeasible group and can still be met. As a result, no new configuration was applied, and the current one remains in place.",
+    "context": {
+      "requirements": [
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.36,
+          "requested_value": 10.5,
+          "unit": "vCPU"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 2.17,
+          "requested_value": 5.0,
+          "unit": "GB"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 398,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        },
+        {
+          "flow": "AR Rendering Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 438,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C3",
+            "C4",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": false,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "INFEASIBLE"
+  },
+  {
+    "id": "ARVR-000005",
+    "intent": "Raise the floors as follows: object detection on captured frames, 8 vCPUs; AR Rendering memory, 8000 MB.",
+    "decision": "OFFLOAD -- migrate C4: N4 -> N6",
+    "explanation": "You requested to raise the resource floors for the Object Recognition service to at least 8 vCPUs and the AR Rendering service to at least 8GB of memory. However, the current configuration does not satisfy these updated requirements, as the edge node N4 is already over capacity in terms of both CPU (11.4 vCPUs used out of 9 available) and memory (10.2 GB used out of 9.91 GB available). \n\nTo address this, a reconfiguration is proposed. The AR Rendering service will be relocated from the edge node N4 to the cloud node N6. This move is necessary because staying on the edge node N4 would have exceeded its capacity in both CPU and memory. The new configuration satisfies the updated requirements, with the Object Recognition service remaining on the edge node N4 and the AR Rendering service moving to the cloud node N6, which provides sufficient resources to meet the requested floors.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.22,
+          "requested_value": 8.0,
+          "unit": "vCPU"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 3.0,
+          "requested_value": 8.0,
+          "unit": "GB"
+        }
+      ],
+      "flows": [],
+      "placement": [
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N6"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000383",
+    "intent": "No more than 451 milliseconds end to end for the Object Recognition Flow.",
+    "decision": "OFFLOAD -- migrate C2: N4 -> N7",
+    "explanation": "You requested that the Object Recognition Flow have an end-to-end latency of no more than 451 milliseconds. The current configuration does not meet this requirement, with a latency of 473 milliseconds, exceeding the budget of 451 milliseconds. To satisfy your updated requirement, we propose reconfiguring the placement of services. Specifically, we will move the Object Recognition service from the edge node N4 to the cloud node N7. This move is necessary because staying on the current node would have resulted in a latency that exceeds the budget. The new configuration will place the Vision Capture service on the iot node N12, the Object Recognition service on the cloud node N7, the Scene Processing service on the cloud node N6, the AR Rendering service on the edge node N4, and the Display Output service on the iot node N8. This new configuration satisfies the modeled requirements, including the latency requirement for the Object Recognition Flow.",
+    "context": {
+      "requirements": [],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 451,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N7"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N7",
+          "cpu_capacity": 19.490000000000002,
+          "cpu_used_before": 0,
+          "ram_capacity": 41.42,
+          "ram_used_before": 0
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000378",
+    "intent": "The scene interpreter needs 5.5 GB of memory as a floor, and the camera-to-displayed-overlay time can't exceed 477 ms.",
+    "decision": "OFFLOAD -- migrate C2: N4 -> N6, C3: N6 -> N4",
+    "explanation": "You requested that the Scene Processing service have at least 5.5 GB of memory and that the camera-to-displayed-overlay time, which is part of the AR Rendering Flow, not exceed 477 ms. The current configuration does not meet these requirements, specifically the latency requirement for the AR Rendering Flow, which is currently 482 ms, exceeding the 477 ms target. \n\nTo satisfy these requirements, a reconfiguration is proposed. The Object Recognition service will be moved from the edge node N4 to the cloud node N6, and the Scene Processing service will be moved from the cloud node N6 to the edge node N4. The reason for moving the Object Recognition service is that staying on the edge node N4 would have exceeded the node's CPU core and RAM capacity due to the combined demands of the Object Recognition, Scene Processing, and AR Rendering services. The Scene Processing service's move is necessary because its current placement results in a latency that exceeds the budget for the AR Rendering Flow. \n\nThis new configuration should satisfy the updated requirements, including the memory requirement for the Scene Processing service, which is already met with 5.5 GB used out of 35.5 GB available on the cloud node N6, and will be reassessed on the edge node N4, and the latency requirement for the AR Rendering Flow, which should now be within the 477 ms limit.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 2.95,
+          "requested_value": 5.5,
+          "unit": "GB"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "AR Rendering Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 477,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C3",
+            "C4",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N4"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000289",
+    "intent": "Raise C2 to 6 vCPUs and the scene analysis component to 11.5 vCPUs, as floors.",
+    "decision": "OFFLOAD -- migrate C4: N4 -> N6",
+    "explanation": "You requested to raise the Object Recognition service to 6 vCPUs and the Scene Processing service to 11.5 vCPUs as minimum requirements. The current configuration does not satisfy these updated requirements, specifically because the edge node N4, where the Object Recognition service and the AR Rendering service are currently placed, is overutilized with 9.36 vCPUs used out of 9 available, leaving no spare capacity. \n\nTo meet the new requirements, a reconfiguration is proposed. The AR Rendering service will be relocated from the edge node N4 to the cloud node N6, which has 5.48 vCPUs available out of 17. This move is necessary because keeping the AR Rendering service on the edge node N4 would exceed the node's CPU capacity. The new configuration will satisfy the modeled requirements, with the Object Recognition service remaining on the edge node N4 and the Scene Processing service placed on the cloud node N6, which has sufficient capacity to meet its 11.5 vCPU requirement.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 4.28,
+          "requested_value": 11.5,
+          "unit": "vCPU"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.22,
+          "requested_value": 6.0,
+          "unit": "vCPU"
+        }
+      ],
+      "flows": [],
+      "placement": [
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000359",
+    "intent": "The scene-context engine needs eleven vCPUs and the stage it feeds on the AR chain 9 vCPUs, both as floors.",
+    "decision": "OFFLOAD -- migrate C2: N4 -> N6",
+    "explanation": "You requested that the Scene Processing service and the AR Rendering service have at least 11 vCPUs and 9 vCPUs, respectively. The current configuration does not satisfy these updated requirements, specifically because the edge node N4 is overutilized, with 12.2 vCPUs used out of a capacity of 9 vCPUs. To address this, a reconfiguration is proposed. The Object Recognition service will be relocated from the edge node N4 to the cloud node N6, which has 5.98 vCPUs available. This move is necessary because staying on the edge node N4 would have exceeded its CPU capacity. The new configuration satisfies the modeled requirements, with the Scene Processing service and the AR Rendering service meeting their respective CPU floor requirements.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 4.28,
+          "requested_value": 11.0,
+          "unit": "vCPU"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.36,
+          "requested_value": 9.0,
+          "unit": "vCPU"
+        }
+      ],
+      "flows": [],
+      "placement": [
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N4"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000069",
+    "intent": "Target state: Object Recognition with 2500 MB of memory or more, and f1 completing end to end in 497 ms at most.",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "The current configuration of your system already meets the updated requirements you specified. The Object Recognition service is currently allocated sufficient memory, and the Object Recognition Flow is completing within the desired latency of 497ms, with a current latency of 473ms. Additionally, the edge node N4 has 3.5GB of free RAM out of 9GB, which is more than the 2.5GB required for the Object Recognition service. As a result, no reconfiguration is needed, and the current placement will remain in place.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 2.17,
+          "requested_value": 2.5,
+          "unit": "GB"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 497,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  },
+  {
+    "id": "ARVR-000376",
+    "intent": "Raise memory floors: C2 to 5 GB, Scene Processing to 8 GB, and the AR element renderer to 7500 MB.",
+    "decision": "OFFLOAD -- migrate C4: N4 -> N6",
+    "explanation": "You requested to raise the memory floors for several services: the Object Recognition service to 5 GB, Scene Processing to 8 GB, and the AR element renderer to 7500 MB (or 7.5 GB). The current configuration does not satisfy these updated requirements, specifically due to the edge node N4 exceeding its memory capacity with 12.5 GB used out of 9.91 GB available. \n\nTo address this, a reconfiguration is proposed. The AR Rendering service will be relocated from the edge node N4 to the cloud node N6, which has ample free memory (27.5 GB out of 35.5 GB). This move is necessary because staying on the edge node N4 would have exceeded its memory capacity. The new configuration satisfies the modeled requirements, with the Object Recognition service remaining on the edge node N4, and both the Scene Processing and the AR Rendering service placed on the cloud node N6. This reconfiguration ensures that all services have sufficient memory allocated according to your updated requirements.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 2.17,
+          "requested_value": 5.0,
+          "unit": "GB"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 2.95,
+          "requested_value": 8.0,
+          "unit": "GB"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 3.0,
+          "requested_value": 7.5,
+          "unit": "GB"
+        }
+      ],
+      "flows": [],
+      "placement": [
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N6"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000109",
+    "intent": "Compute bump requested: the object-identification module to 7500 mCPU and AR Rendering to 8.5 virtual CPUs, as floors.",
+    "decision": "OFFLOAD -- migrate C4: N4 -> N6",
+    "explanation": "You requested to increase the compute resources for the object-identification module to 7500 mCPU (equivalent to 7.5 vCPU) and AR Rendering to 8.5 virtual CPUs. The current configuration does not satisfy these updated requirements, as the edge node N4 where both services are currently placed is overutilized, with 16 vCPU used out of a capacity of 9 vCPU. \n\nTo address this, a reconfiguration is proposed. The AR Rendering service will be relocated from the edge node N4 to the cloud node N6. This move is necessary because staying on the edge node N4 would have exceeded its CPU capacity. The new configuration satisfies the modeled requirements, with the Object Recognition service remaining on the edge node N4 and the AR Rendering service moving to the cloud node N6. This change ensures that both services receive the requested compute resources.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.22,
+          "requested_value": 7.5,
+          "unit": "vCPU"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.36,
+          "requested_value": 8.5,
+          "unit": "vCPU"
+        }
+      ],
+      "flows": [],
+      "placement": [
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N6"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000467",
+    "intent": "C2 at 7.5 vCPUs, the stage both chains share in the middle at 9 vCPUs, and AR Rendering at 4.5 GB of memory, all as minimums.",
+    "decision": "OFFLOAD -- migrate C4: N4 -> N6",
+    "explanation": "You requested that the Object Recognition service have at least 7.5 vCPUs, the Scene Processing service have at least 9 vCPUs, and the AR Rendering service have at least 4.5 GB of memory. The current configuration does not satisfy these updated requirements, specifically because the edge node N4 is overutilized, with 10.9 vCPUs used out of a 9 vCPU capacity, due to the Object Recognition service and the AR Rendering service. \n\nTo address this, we propose relocating the AR Rendering service from the edge node N4 to the cloud node N6. This move is necessary because staying on the edge node N4 would have exceeded its CPU capacity. The new configuration will satisfy the modeled requirements, with the AR Rendering service now having access to more resources on the cloud node N6. The Object Recognition service will remain on the edge node N4, and the Scene Processing service will be placed on the cloud node N6, which has sufficient CPU resources to meet its 9 vCPU requirement. The new placement ensures that all services have the required resources, meeting the updated requirements.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.22,
+          "requested_value": 7.5,
+          "unit": "vCPU"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 4.28,
+          "requested_value": 9.0,
+          "unit": "vCPU"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 3.0,
+          "requested_value": 4.5,
+          "unit": "GB"
+        }
+      ],
+      "flows": [],
+      "placement": [
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N6"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000315",
+    "intent": "The new volumetric assets mean AR Rendering will need eleven and a half GB of memory at minimum.",
+    "decision": "OFFLOAD -- migrate C4: N4 -> N6",
+    "explanation": "You've updated the requirements for the AR Rendering service to need at least 11.5 GB of memory. The current configuration doesn't meet this requirement, as the edge node N4 where the AR Rendering service is currently running is already over capacity, with 13.7 GB of RAM used out of a 9.91 GB limit, leaving -3.76 GB of free space. To satisfy the updated requirements, we've found a new configuration that relocates the AR Rendering service to the cloud node N6. This move is necessary because staying on the edge node N4 would have exceeded its RAM capacity. The new configuration also includes other adjustments, resulting in the following placement: the Vision Capture service on the IoT node N12, the Object Recognition service remaining on the edge node N4, the Scene Processing service and the AR Rendering service on the cloud node N6, and the Display Output service on the IoT node N8. This new configuration satisfies the updated requirements, including the minimum 11.5 GB of memory needed for the AR Rendering service.",
+    "context": {
+      "requirements": [
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 3.0,
+          "requested_value": 11.5,
+          "unit": "GB"
+        }
+      ],
+      "flows": [],
+      "placement": [
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N6"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000459",
+    "intent": "C3 memory floor: 3.5 GB. The chain carrying detections from camera to display may extend to five hundred and twenty-seven ms.",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "You requested an update to ensure the Scene Processing service has at least 3.5 GB of RAM and that the Object Recognition Flow's latency does not exceed 527 ms. Our analysis shows that the current configuration already satisfies these updated requirements. The Scene Processing service is currently using 3.5 GB of RAM on the cloud node N6, which has 31.5 GB of free RAM available, meeting the memory floor requirement. Additionally, the current latency of the Object Recognition Flow is 473 ms, which is within the requested limit of 527 ms. As a result, no reconfiguration is needed, and the existing placement remains in place.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 2.95,
+          "requested_value": 3.5,
+          "unit": "GB"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 527,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  },
+  {
+    "id": "ARVR-000374",
+    "intent": "Tight latency release. The Object Recognition Flow must complete within 407 ms and f2 within 424 ms; the object detector needs 7 vCPUs or more, and the stage both chains share in the middle 8.5 GB or more.",
+    "decision": "INFEASIBLE -- no placement satisfies every requirement.",
+    "explanation": "You requested a tight latency release, aiming for the Object Recognition Flow to complete within 407 ms and the AR Rendering Flow within 424 ms, with specific resource requirements for the object detector and the shared Scene Processing stage. However, the current configuration does not satisfy these updated requirements. The current latency for the Object Recognition Flow is 473 ms, exceeding the target of 407 ms, and the AR Rendering Flow latency is 482 ms, exceeding its target of 424 ms. Additionally, the edge node N4 is overutilized, with 10.4 vCPUs used out of a capacity of 9 vCPUs.\n\nA new configuration was searched for to meet these requirements, but unfortunately, no configuration was found that satisfies all of the updated requirements. Specifically, the requirement for the AR Rendering Flow to complete within 424 ms was found to be impossible to meet. On the other hand, the requirements for the Object Recognition Flow latency, the Object Recognition service's CPU, and the Scene Processing service's RAM can still be met. As a result, no new configuration was applied, and the current one remains in place.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.22,
+          "requested_value": 7.0,
+          "unit": "vCPU"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 2.95,
+          "requested_value": 8.5,
+          "unit": "GB"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 407,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        },
+        {
+          "flow": "AR Rendering Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 424,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C3",
+            "C4",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": false,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "INFEASIBLE"
+  },
+  {
+    "id": "ARVR-000056",
+    "intent": "Could we raise C3 to at least 7.5 vCPUs and the frame object detector to 5.5 GB of memory or more?",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "You requested to increase the resources allocated to the Scene Processing service to at least 7.5 vCPUs and the Object Recognition service to 5.5 GB of memory or more. However, our check revealed that the current configuration already satisfies these updated requirements. The cloud node N6, where the Scene Processing service is hosted, has 8.5 vCPUs available, exceeding the requested 7.5 vCPUs, and is currently using only 7.5 vCPUs out of 16. Similarly, the edge node N4, where the Object Recognition service is hosted, has 0.5 GB of free memory, and since the current usage is 8.5 GB out of 9 GB, it meets the requirement of having at least 5.5 GB of memory. As a result, no reconfiguration is needed, and the current placement remains in place.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 4.28,
+          "requested_value": 7.5,
+          "unit": "vCPU"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 2.17,
+          "requested_value": 5.5,
+          "unit": "GB"
+        }
+      ],
+      "flows": [],
+      "placement": [
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  },
+  {
+    "id": "ARVR-000115",
+    "intent": "Object Recognition must be given 8 vCPUs or more so that the object recognition chain completes end to end within 0.432 seconds.",
+    "decision": "OFFLOAD -- migrate C2: N4 -> N6",
+    "explanation": "You requested that the Object Recognition service be given 8 vCPUs or more to complete the object recognition chain within 0.432 seconds. The current configuration does not satisfy these updated requirements. The Object Recognition Flow currently has a latency of 473ms, exceeding the requested 432ms. Additionally, the edge node N4, where the Object Recognition service is currently placed, is overutilized, with 11.4 vCPUs used out of a capacity of 9 vCPUs. \n\nTo address these issues, we propose relocating the Object Recognition service to the cloud node N6. This change is necessary because staying on the edge node N4 would have exceeded the node's CPU capacity and failed to meet the required latency budget. By moving the Object Recognition service to the cloud node N6, we can ensure that it has sufficient CPU resources and that the Object Recognition Flow's latency is within the requested 432ms. The new configuration also includes the placement of other services: the Vision Capture service on the iot node N12, the Scene Processing service on the cloud node N6, the AR Rendering service on the edge node N4, and the Display Output service on the iot node N8. This new configuration satisfies the modeled requirements.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.22,
+          "requested_value": 8.0,
+          "unit": "vCPU"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 432,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N6"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000405",
+    "intent": "f2 at 460 ms or less end to end, and the stage the AR renderer receives its input from at 6.5 vCPUs or more.",
+    "decision": "OFFLOAD -- migrate C2: N4 -> N7, C3: N6 -> N7, C4: N4 -> N7",
+    "explanation": "You requested to ensure the AR Rendering Flow's end-to-end latency is 460 ms or less and that the Scene Processing service has at least 6.5 vCPUs. Currently, the AR Rendering Flow's latency is 482 ms, which exceeds the requested 460 ms. However, the Scene Processing service's current node, the cloud node N6, has 10.5 vCPUs available, more than the 6.5 vCPUs required. \n\nTo meet the updated requirements, a reconfiguration is proposed. The Object Recognition service, Scene Processing service, and AR Rendering service will be relocated to the cloud node N7. This new configuration satisfies the modeled requirements. The Object Recognition service, Scene Processing service, and AR Rendering service had to move because staying on their current nodes would have resulted in latency exceeding the budget for their respective flows. Specifically, the Object Recognition service's move was necessary due to its flow's latency exceeding 500 ms, the Scene Processing service's move was necessary due to the AR Rendering Flow's latency exceeding 460 ms, and the AR Rendering service's move was necessary due to the AR Rendering Flow's latency exceeding 460 ms. With this reconfiguration, the AR Rendering Flow's latency and the Scene Processing service's CPU requirements will be met.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 4.28,
+          "requested_value": 6.5,
+          "unit": "vCPU"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "AR Rendering Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 460,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C3",
+            "C4",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N7"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N7"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N7",
+          "cpu_capacity": 19.490000000000002,
+          "cpu_used_before": 0,
+          "ram_capacity": 41.42,
+          "ram_used_before": 0
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000339",
+    "intent": "Allocate at least 10 vCPUs to Scene Processing.",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "You requested to allocate at least 10 vCPUs to the Scene Processing service. The current configuration already satisfies this requirement, as the Scene Processing service is currently allocated 10 vCPUs on the cloud node N6, which has 6 vCPUs still available out of its total 16 vCPUs. Since the existing placement meets the updated requirements, no reconfiguration is needed. The current setup provides a sufficient amount of CPU resources to the Scene Processing service, with a buffer of 6 vCPUs remaining free on node N6.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 4.28,
+          "requested_value": 10.0,
+          "unit": "vCPU"
+        }
+      ],
+      "flows": [],
+      "placement": [
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  },
+  {
+    "id": "ARVR-000272",
+    "intent": "Requesting a minimum of 6.5 vCPUs for Object Recognition and 6.5 GB of memory for the scene-context processor.",
+    "decision": "OFFLOAD -- migrate C4: N4 -> N6",
+    "explanation": "You requested a minimum of 6.5 vCPUs for the Object Recognition service and 6.5 GB of memory for the Scene Processing service. The current configuration does not satisfy these updated requirements, specifically because the edge node N4 is overutilized, with 9.86 vCPUs used out of a capacity of 9 vCPUs. To address this, we propose relocating the AR Rendering service from the edge node N4 to the cloud node N6. This move is necessary because staying on the edge node N4 would have exceeded its CPU capacity. The new configuration satisfies the modeled requirements, with the Object Recognition service remaining on the edge node N4, which has enough CPU to meet the 6.5 vCPU requirement, and the Scene Processing service placed on the cloud node N6, which has sufficient memory to meet the 6.5 GB requirement. The cloud node N6 has 29 GB of free memory, and the AR Rendering service's relocation to this node helps to balance the resource utilization across the nodes.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.22,
+          "requested_value": 6.5,
+          "unit": "vCPU"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 2.95,
+          "requested_value": 6.5,
+          "unit": "GB"
+        }
+      ],
+      "flows": [],
+      "placement": [
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000273",
+    "intent": "C3 at 6 vCPUs or more; detected objects should hit the screen within 474 ms of the camera frame.",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "The current configuration of your system already satisfies the updated requirements you specified. The Scene Processing service is currently utilizing 6 vCPUs on the cloud node N6, which has 10 vCPUs available, meeting the requirement of 6 vCPUs or more. Additionally, the Object Recognition Flow's current latency is 473ms, which is within the requested target of 474ms. As a result, no reconfiguration is needed, and the existing placement remains in place.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 4.28,
+          "requested_value": 6.0,
+          "unit": "vCPU"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 474,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  },
+  {
+    "id": "ARVR-000498",
+    "intent": "We can let the Object Recognition Flow relax to 501 ms if the frame object detector has 4.5 vCPUs at minimum.",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "You requested to relax the latency of the Object Recognition Flow to 501 ms, provided that the Object Recognition service has at least 4.5 vCPUs. The current configuration already satisfies these updated requirements. The Object Recognition Flow's current latency is 473 ms, which is within the requested 501 ms limit. Additionally, the edge node N4, where the service is currently placed, has sufficient CPU resources available. As a result, no reconfiguration is needed, and the current placement remains in place.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.22,
+          "requested_value": 4.5,
+          "unit": "vCPU"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 501,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  },
+  {
+    "id": "ARVR-000139",
+    "intent": "Scene Processing memory floor: 11 GB. Recognition round trip from capture to display: 442 ms ceiling.",
+    "decision": "OFFLOAD -- migrate C2: N4 -> N6",
+    "explanation": "You requested that the Scene Processing service have at least 11 GB of RAM and that the Object Recognition Flow have a round trip latency of 442 ms or less. The current configuration does not meet these requirements, specifically the Object Recognition Flow's latency is currently 473 ms, exceeding the 442 ms target. \n\nTo satisfy the updated requirements, a reconfiguration is proposed. The Object Recognition service will be moved from the edge node N4 to the cloud node N6. This move is necessary because staying on the edge node N4 would have resulted in the Object Recognition Flow's latency exceeding the 442 ms budget. The new configuration also includes the Vision Capture service on the iot node N12, the Scene Processing service on the cloud node N6, the AR Rendering service on the edge node N4, and the Display Output service on the iot node N8. This new configuration satisfies the modeled requirements, including the 11 GB RAM requirement for the Scene Processing service, which can be met on the cloud node N6, where 24.5 GB of RAM is currently available.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 2.95,
+          "requested_value": 11.0,
+          "unit": "GB"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 442,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N6"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000499",
+    "intent": "The component that detects and identifies objects in frames should have at least 5 vCPUs.",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "You requested that the Object Recognition service, which is responsible for detecting and identifying objects in frames, should have at least 5 vCPUs. The current configuration already satisfies this requirement, as the edge node N4 where the service is placed has 0.64 vCPUs free out of 9 vCPUs, and the service's current usage is within this available capacity. Since the existing placement meets the updated requirements, no reconfiguration is needed. The current configuration remains in place, and no changes are proposed.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.22,
+          "requested_value": 5.0,
+          "unit": "vCPU"
+        }
+      ],
+      "flows": [],
+      "placement": [
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  },
+  {
+    "id": "ARVR-000214",
+    "intent": "Set f2's end-to-end ceiling to 470 ms.",
+    "decision": "OFFLOAD -- migrate C2: N4 -> N6, C3: N6 -> N4",
+    "explanation": "You requested to set the end-to-end latency ceiling of the AR Rendering Flow to 470 ms. However, the current configuration does not meet this requirement, with a latency of 482 ms, exceeding the budget of 470 ms. To satisfy the updated requirement, a reconfiguration is proposed. The Object Recognition service will be relocated from the edge node N4 to the cloud node N6, and the Scene Processing service will be moved from the cloud node N6 to the edge node N4. This reconfiguration is necessary because the current placement would exceed the CPU core capacity on the edge node N4 if the Object Recognition service were to stay, and the current latency of the AR Rendering Flow already exceeds the target. The new configuration will satisfy the modeled requirements, including the latency constraint of 470 ms for the AR Rendering Flow.",
+    "context": {
+      "requirements": [],
+      "flows": [
+        {
+          "flow": "AR Rendering Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 470,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C3",
+            "C4",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N4"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000226",
+    "intent": "C4 is to have six virtual CPUs or more; the capture-detect-display cycle is limited to 449 ms.",
+    "decision": "OFFLOAD -- migrate C2: N4 -> N6",
+    "explanation": "You requested that the AR Rendering service have at least six virtual CPUs and that the capture-detect-display cycle be limited to 449 ms. However, the current configuration does not meet these requirements. The Object Recognition Flow's current latency is 473 ms, exceeding the requested 449 ms. Additionally, the edge node N4's CPU is over capacity, with 9.22 vCPUs used out of 9 available.\n\nTo satisfy the updated requirements, a reconfiguration is proposed. The Object Recognition service will be moved from the edge node N4 to the cloud node N6. This change is necessary because staying on the edge node N4 would have exceeded the node's CPU capacity and the flow's latency budget. The new configuration will have the AR Rendering service remaining on the edge node N4, which will have sufficient CPU resources to meet the requirement of at least six virtual CPUs. The proposed placement changes will result in a new configuration that satisfies the modeled requirements.",
+    "context": {
+      "requirements": [
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.36,
+          "requested_value": 6.0,
+          "unit": "vCPU"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 449,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N6"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000061",
+    "intent": "Kindly ensure the component processing scene context gets at least 5 vCPUs while f1 stays at or under 476 ms end to end.",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "You requested that the Scene Processing service receives at least 5 vCPUs and the Object Recognition Flow's end-to-end latency stays at or under 476 ms. The current configuration already satisfies these requirements, with the Scene Processing service having access to sufficient CPU resources on the cloud node N6, which is currently using 5 out of 16 vCPUs, and the Object Recognition Flow's latency being 473 ms, which is below the requested 476 ms threshold. As a result, no reconfiguration is needed, and the existing placement remains in place.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 4.28,
+          "requested_value": 5.0,
+          "unit": "vCPU"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 476,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  },
+  {
+    "id": "ARVR-000176",
+    "intent": "Both latencies get much tighter, Object Recognition Flow to 393 ms and AR Rendering Flow to 382 ms, so the AR renderer needs 8 vCPUs or more and the frame object detector 5.5 GB of memory or more.",
+    "decision": "INFEASIBLE -- no placement satisfies every requirement.",
+    "explanation": "You requested to tighten the latency requirements for both the Object Recognition Flow and the AR Rendering Flow, to 393 ms and 382 ms respectively, and also increased the resource requirements for the AR Rendering service to at least 8 vCPUs and the Object Recognition service to at least 5.5 GB of memory. \n\nThe current configuration does not satisfy these updated requirements. The current latency for the Object Recognition Flow is 473 ms, which exceeds the requested 393 ms, and the current latency for the AR Rendering Flow is 482 ms, which exceeds the requested 382 ms. Additionally, the edge node N4, where both the Object Recognition and AR Rendering services are currently placed, is overutilized in terms of CPU, with 11.2 vCPUs used out of a capacity of 9 vCPUs.\n\nA new configuration was searched for to satisfy the updated requirements, but unfortunately, no configuration was found that satisfies all of the updated requirements. The main reason for this is that the requested latency of 382 ms for the AR Rendering Flow cannot be met. The other requirements, including the latency for the Object Recognition Flow and the resource requirements for both services, can still be met. \n\nAs a result, no new configuration was applied, and the current configuration remains in place.",
+    "context": {
+      "requirements": [
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.36,
+          "requested_value": 8.0,
+          "unit": "vCPU"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 2.17,
+          "requested_value": 5.5,
+          "unit": "GB"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 393,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        },
+        {
+          "flow": "AR Rendering Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 382,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C3",
+            "C4",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": false,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "INFEASIBLE"
+  },
+  {
+    "id": "ARVR-000086",
+    "intent": "Decision from today's review: Object Recognition Flow end-to-end ceiling set to four hundred and thirty-one milliseconds.",
+    "decision": "OFFLOAD -- migrate C2: N4 -> N6",
+    "explanation": "You've updated the end-to-end latency requirement for the Object Recognition Flow to 431ms. The current configuration doesn't meet this requirement, as the flow's latency is currently 473ms, exceeding the budget of 431ms. To satisfy the updated requirement, we've found a new configuration that involves relocating the Object Recognition service from the edge node N4 to the cloud node N6. This move is necessary because staying on the current node would have resulted in a latency that exceeds the budget. The new configuration also includes the placement of other services: the Vision Capture service on the iot node N12, the Scene Processing service on the cloud node N6, the AR Rendering service on the edge node N4, and the Display Output service on the iot node N8. This new configuration satisfies the modeled requirements, including the updated latency requirement for the Object Recognition Flow.",
+    "context": {
+      "requirements": [],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 431,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N6"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000338",
+    "intent": "From the moment a frame is captured to the moment recognized objects show on screen: 400 ms ceiling.",
+    "decision": "OFFLOAD -- migrate C2: N4 -> N7, C3: N6 -> N7",
+    "explanation": "You requested that the time from capturing a frame to displaying recognized objects on screen be within 400 ms. The current configuration does not meet this requirement, with the Object Recognition Flow currently taking 473 ms, exceeding the 400 ms ceiling. To satisfy this requirement, we propose relocating the Object Recognition service from the edge node N4 to the cloud node N7 and moving the Scene Processing service from the cloud node N6 to the cloud node N7. This reconfiguration is necessary because keeping the Object Recognition service on the edge node N4 would result in a latency of 515 ms, and keeping the Scene Processing service on the cloud node N6 would result in a latency of 449 ms, both of which exceed the400ms budget. The new configuration satisfies the modeled requirements, and we expect it to bring the latency of the Object Recognition Flow within the desired 400 ms limit.",
+    "context": {
+      "requirements": [],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 400,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N7"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N7"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N7",
+          "cpu_capacity": 19.490000000000002,
+          "cpu_used_before": 0,
+          "ram_capacity": 41.42,
+          "ram_used_before": 0
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000172",
+    "intent": "Memory floor of 4 GB for whatever renders the augmented-reality elements, and an end-to-end ceiling of 464 ms for the AR Rendering Flow.",
+    "decision": "OFFLOAD -- migrate C2: N4 -> N6, C3: N6 -> N4",
+    "explanation": "You requested a memory floor of 4 GB for the AR Rendering service and an end-to-end latency ceiling of 464 ms for the AR Rendering Flow. The current configuration does not satisfy the updated requirements, specifically the latency requirement, with the AR Rendering Flow currently at 482 ms, exceeding the 464 ms budget. \n\nTo address this, a reconfiguration is proposed. The Object Recognition service will be moved from the edge node N4 to the cloud node N6, and the Scene Processing service will be moved from the cloud node N6 to the edge node N4. The AR Rendering service will remain on the edge node N4, which has 3.74 GB of free RAM, meeting the memory floor requirement. \n\nThe move of the Object Recognition service to the cloud node N6 is necessary because staying on the edge node N4 would have exceeded the node's CPU core capacity. The Scene Processing service's move to the edge node N4 is required to reduce the latency of the AR Rendering Flow, which was previously exceeding the budget. \n\nThe new configuration satisfies the modeled requirements, including the memory and latency constraints.",
+    "context": {
+      "requirements": [
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 3.0,
+          "requested_value": 4.0,
+          "unit": "GB"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "AR Rendering Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 464,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C3",
+            "C4",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N4"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000183",
+    "intent": "Please confirm the following floors: 2500 MB of memory for the module recognizing objects, 4.5 vCPUs for Scene Processing, and 5 vCPUs for the stage that follows it on the overlay chain.",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "The current configuration of your services already satisfies the updated requirements you specified. The edge node N4 has 3.5GB of free memory, which exceeds the 2.5GB required for the Object Recognition service. Additionally, the cloud node N6 has 11.5vCPU of free CPU resources, which is more than enough to meet the 4.5vCPU requirement for the Scene Processing service and the 5vCPU requirement for the AR Rendering service. As a result, no reconfiguration is needed, and the existing placement remains in place.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 2.17,
+          "requested_value": 2.5,
+          "unit": "GB"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 4.28,
+          "requested_value": 4.5,
+          "unit": "vCPU"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.36,
+          "requested_value": 5.0,
+          "unit": "vCPU"
+        }
+      ],
+      "flows": [],
+      "placement": [
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N4"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  },
+  {
+    "id": "ARVR-000054",
+    "intent": "The object detection component deserves four point five virtual cores at minimum, and the Object Recognition Flow should run end to end in 492 ms or less.",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "You requested that the object detection component, specifically the Object Recognition service, should have at least 4.5 virtual cores, and that the Object Recognition Flow should complete in 492 milliseconds or less. Our analysis shows that the current configuration already satisfies these updated requirements. The Object Recognition Flow is currently running at 473 milliseconds, which is within the requested 492 milliseconds. Additionally, the edge node N4 has 1.14 virtual cores available, which is more than enough to meet the 4.5 virtual core requirement for the Object Recognition service. As a result, no reconfiguration is needed, and the current placement will remain in place.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.22,
+          "requested_value": 4.5,
+          "unit": "vCPU"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 492,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  },
+  {
+    "id": "ARVR-000302",
+    "intent": "New minimums after the profiling session: 9 vCPUs for Object Recognition and seven gigabytes for the stage the AR chain alone runs through.",
+    "decision": "OFFLOAD -- migrate C4: N4 -> N6",
+    "explanation": "You requested to update the minimum resource requirements for the Object Recognition and AR Rendering services. Specifically, you asked for at least 9 vCPUs for Object Recognition and at least 7 GB of RAM for the AR Rendering service. The current configuration does not meet these requirements, as the edge node N4 is already exceeding its CPU capacity with 12.4 vCPUs used, leaving -3.36vCPUs free. To satisfy the updated requirements, we propose relocating the AR Rendering service from the edge node N4 to the cloud node N6. This move is necessary because staying on the edge node N4 would have exceeded the CPU capacity. The new configuration will meet the modeled requirements, with the AR Rendering service running on the cloud node N6, which has sufficient resources to support it. The Object Recognition service will remain on the edge node N4, and the other services will be placed accordingly to ensure the updated requirements are satisfied.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.22,
+          "requested_value": 9.0,
+          "unit": "vCPU"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 3.0,
+          "requested_value": 7.0,
+          "unit": "GB"
+        }
+      ],
+      "flows": [],
+      "placement": [
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N6"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000144",
+    "intent": "We can afford looser budgets on both sides: the recognition chain up to 518 ms and f2 up to five hundred and nineteen milliseconds.",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "You've requested to relax the latency budgets for two flows: the Object Recognition Flow and the AR Rendering Flow, with new targets of 518ms and 519ms, respectively. The current configuration already satisfies these updated requirements, as the Object Recognition Flow is currently operating at 473ms, which is below the 518ms target, and the AR Rendering Flow is currently at 482ms, which is below the 519ms target. Since the existing placement meets the new requirements, no reconfiguration is needed, and the current configuration will remain in place.",
+    "context": {
+      "requirements": [],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 518,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        },
+        {
+          "flow": "AR Rendering Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 519,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C3",
+            "C4",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  },
+  {
+    "id": "ARVR-000450",
+    "intent": "To keep the Object Recognition Flow within 453 ms as the overlay side grows, the AR chain's stage before the display needs 10.5 GB of memory at minimum.",
+    "decision": "OFFLOAD -- migrate C2: N4 -> N7, C4: N4 -> N6",
+    "explanation": "You requested to keep the Object Recognition Flow within 453 ms and ensure the AR chain's stage before the display has at least 10.5 GB of memory. However, the current configuration does not meet these requirements, with the Object Recognition Flow currently taking 473 ms, exceeding the target, and the edge node N4 running out of memory, with 12.7 GB used out of a 9.91 GB capacity. \n\nTo address this, a reconfiguration is proposed, which will move the Object Recognition service to the cloud node N7 and the AR Rendering service to the cloud node N6. This new configuration satisfies the modeled requirements. The Object Recognition service needs to be moved because its current latency of 473 ms exceeds the budget of 453 ms, and the AR Rendering service must be relocated because its required 10.5 GB of memory exceeds the available capacity on the edge node N4. With these changes, the updated requirements should be met.",
+    "context": {
+      "requirements": [
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 3.0,
+          "requested_value": 10.5,
+          "unit": "GB"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 453,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N7"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N6"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N7",
+          "cpu_capacity": 19.490000000000002,
+          "cpu_used_before": 0,
+          "ram_capacity": 41.42,
+          "ram_used_before": 0
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000043",
+    "intent": "C4 needs 4500 MB of RAM at minimum, and AR overlays have to be on screen within 0.448 seconds of capture.",
+    "decision": "INFEASIBLE -- no placement satisfies every requirement.",
+    "explanation": "You requested that the AR Rendering service have at least 4500 MB of RAM and that AR overlays be displayed on screen within 0.448 seconds of capture. The current configuration does not satisfy these updated requirements, specifically the latency requirement for the AR Rendering Flow, which currently stands at 482ms, exceeding the requested 448ms. A new configuration was searched for to meet these requirements, but unfortunately, no configuration was found that satisfies all of the updated requirements. The main issue lies with the latency requirement of the AR Rendering Flow, which cannot be met within the 448ms limit. Notably, the RAM requirement for the AR Rendering service is not part of the issue, as it is not involved in any conflicting requirement group. As a result, no new configuration was applied, and the current one remains in place.",
+    "context": {
+      "requirements": [
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 3.0,
+          "requested_value": 4.5,
+          "unit": "GB"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "AR Rendering Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 448,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C3",
+            "C4",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": false,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "INFEASIBLE"
+  },
+  {
+    "id": "ARVR-000193",
+    "intent": "Shorten both end-to-end budgets: the object recognition chain to 429 ms and the path producing AR overlays to 419 ms.",
+    "decision": "INFEASIBLE -- no placement satisfies every requirement.",
+    "explanation": "You requested to shorten the end-to-end budgets for two flows: the Object Recognition Flow to 429 ms and the AR Rendering Flow to 419 ms. However, the current configuration does not satisfy these updated requirements, with the Object Recognition Flow currently at 473 ms and the AR Rendering Flow at 482 ms. \n\nA new configuration was searched for to meet these requirements, but unfortunately, no configuration was found that satisfies all of the updated requirements. Specifically, the requirement for the AR Rendering Flow to have a latency of 419 ms or less was found to be impossible to meet. On the other hand, the requirement for the Object Recognition Flow to have a latency of 429 ms or less is not part of the infeasible group, meaning that this target can still be met. \n\nAs a result, no new configuration was applied, and the current one remains in place. The current configuration will continue to have the Vision Capture service on the iot node N12, the Object Recognition service on the edge node N4, the Scene Processing service on the cloud node N6, the AR Rendering service on the edge node N4, and the Display Output service on the iot node N8.",
+    "context": {
+      "requirements": [],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 429,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        },
+        {
+          "flow": "AR Rendering Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 419,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C3",
+            "C4",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": false,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "INFEASIBLE"
+  },
+  {
+    "id": "ARVR-000094",
+    "intent": "Could Scene Processing get 4 GB of memory as its new minimum?",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "You requested that the Scene Processing service receive at least 4 GB of memory. After reviewing the current configuration, I found that the existing placement already satisfies this requirement. The cloud node N6, where the Scene Processing service is currently hosted, has 31 GB of free memory out of 35 GB, with only 4 GB currently used. This means that there is more than enough memory available to meet the new minimum requirement of 4 GB for the Scene Processing service. As a result, no reconfiguration is needed, and the current placement remains in place.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 2.95,
+          "requested_value": 4.0,
+          "unit": "GB"
+        }
+      ],
+      "flows": [],
+      "placement": [
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  },
+  {
+    "id": "ARVR-000432",
+    "intent": "Set C4's CPU floor to eleven vCPUs.",
+    "decision": "OFFLOAD -- migrate C4: N4 -> N6",
+    "explanation": "You requested to set the AR Rendering service's CPU floor to eleven vCPUs. The current configuration does not satisfy this updated requirement, as the edge node N4 where the AR Rendering service is currently hosted is already over capacity, with 14.2 vCPUs used out of 9 available, resulting in a deficit of 5.22 vCPUs. To meet the new requirement, we propose relocating the AR Rendering service from the edge node N4 to the cloud node N6. This move is necessary because staying on the edge node N4 would have exceeded its CPU capacity. The new configuration satisfies the modeled requirements, including the updated CPU floor for the AR Rendering service. With this change, the AR Rendering service will have access to sufficient CPU resources to meet its new requirement of at least 11 vCPUs.",
+    "context": {
+      "requirements": [
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.36,
+          "requested_value": 11.0,
+          "unit": "vCPU"
+        }
+      ],
+      "flows": [],
+      "placement": [
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N6"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000213",
+    "intent": "With the new model, C3 requires 11.5 vCPUs at minimum and the Object Recognition Flow must complete within 409 ms.",
+    "decision": "OFFLOAD -- migrate C2: N4 -> N6",
+    "explanation": "You requested to update the configuration to meet the new requirements, specifically that the Scene Processing service requires at least 11.5 vCPUs and the Object Recognition Flow must complete within 409 ms. The current configuration does not satisfy these updated requirements, as the Object Recognition Flow's current latency is 473 ms, exceeding the requested 409 ms. \n\nTo address this, a reconfiguration is proposed. The Object Recognition service will be moved from the edge node N4 to the cloud node N6. This move is necessary because staying on the edge node N4 would have resulted in the Object Recognition Flow's latency exceeding the budget of 409 ms. The new configuration will have the Vision Capture service on the iot node N12, the Object Recognition service and the Scene Processing service on the cloud node N6, the AR Rendering service on the edge node N4, and the Display Output service on the iot node N8. This new configuration satisfies the updated requirements. Note that the cloud node N6 currently has 5.48 vCPUs available, and the Scene Processing service's requirement of at least 11.5 vCPUs is met as the node has 11.5 vCPUs already allocated, leaving sufficient resources for other services.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 4.28,
+          "requested_value": 11.5,
+          "unit": "vCPU"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 409,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N6"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000021",
+    "intent": "Please bump C4's memory to at least 4 GB, and give the object-detection component no less than 3 GB.",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "You requested to increase the memory for the AR Rendering service to at least 4 GB and for the Object Recognition service to no less than 3 GB. The current configuration already satisfies these updated requirements, with the edge node N4 having 2 GB of free RAM out of 9 GB. Since the existing placement meets the new requirements, no reconfiguration is needed. The current memory usage on node N4 is 7 GB, leaving enough free memory to accommodate the requested increases without any changes.",
+    "context": {
+      "requirements": [
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 3.0,
+          "requested_value": 4.0,
+          "unit": "GB"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 2.17,
+          "requested_value": 3.0,
+          "unit": "GB"
+        }
+      ],
+      "flows": [],
+      "placement": [
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N4"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  },
+  {
+    "id": "ARVR-000022",
+    "intent": "AR Rendering: 4.5 vCPUs or more. The path through the detector: 488 ms tops.",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "You requested that the AR Rendering service have at least4.5vCPUs and that the path through the detector in the Object Recognition Flow have a latency of 488 ms or less. Our analysis shows that the current configuration already satisfies these updated requirements. The Object Recognition Flow's current latency is 473 ms, which is within the requested 488 ms limit. Additionally, the edge node N4 has 1.28 vCPUs available, and since the AR Rendering service's requirement is for 4.5 vCPUs or more, the current resource usage does not exceed the available capacity. As a result, no reconfiguration is needed, and the existing placement remains in place.",
+    "context": {
+      "requirements": [
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.36,
+          "requested_value": 4.5,
+          "unit": "vCPU"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 488,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  },
+  {
+    "id": "ARVR-000431",
+    "intent": "Given the faster 384 ms ceiling on the Object Recognition Flow, the scene-context processor will need 11 vCPUs or more.",
+    "decision": "OFFLOAD -- migrate C2: N4 -> N7, C3: N6 -> N7",
+    "explanation": "You requested a change to meet the faster 384 ms ceiling on the Object Recognition Flow, which requires the scene-context processor to have 11 vCPUs or more. The current configuration does not satisfy the updated requirements, as the Object Recognition Flow's latency is currently 473ms, exceeding the384ms budget. To address this, a reconfiguration is proposed. The Object Recognition service will be moved from the edge node N4 to the cloud node N7, and the Scene Processing service will be moved from the cloud node N6 to the cloud node N7. These moves are necessary because staying on their current nodes would have resulted in latency exceeding the 384ms budget. The new configuration satisfies the modeled requirements, meeting the updated latency and CPU demands.",
+    "context": {
+      "requirements": [
+        {
+          "service": "Scene Processing (C3)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 4.28,
+          "requested_value": 11.0,
+          "unit": "vCPU"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 384,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N7"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N7"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N7",
+          "cpu_capacity": 19.490000000000002,
+          "cpu_used_before": 0,
+          "ram_capacity": 41.42,
+          "ram_used_before": 0
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000486",
+    "intent": "Please bring the AR Rendering Flow to 407 ms or under.",
+    "decision": "INFEASIBLE -- no placement satisfies every requirement.",
+    "explanation": "You requested to reduce the latency of the AR Rendering Flow to 407 ms or under. However, the current configuration does not satisfy this updated requirement, as the flow's latency is currently 482 ms, exceeding the target of 407 ms. A new configuration was searched for to meet this requirement, but unfortunately, no configuration was found that satisfies the flow latency requirement of 407 ms or under. Specifically, the requirement for the AR Rendering Flow to have a latency of 407 ms or under was found to be impossible to meet. The current configuration remains in place, and the AR Rendering Flow's latency remains at 482 ms.",
+    "context": {
+      "requirements": [],
+      "flows": [
+        {
+          "flow": "AR Rendering Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 407,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C3",
+            "C4",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": false,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "INFEASIBLE"
+  },
+  {
+    "id": "ARVR-000014",
+    "intent": "Set the end-to-end latency requirement of f1 to at most 469 ms.",
+    "decision": "OFFLOAD -- migrate C2: N4 -> N6",
+    "explanation": "You requested to set the end-to-end latency of the Object Recognition Flow to at most 469 ms. The current configuration does not satisfy this requirement, as the latency is currently 473 ms, exceeding the budget of 469 ms. To meet this requirement, we propose reconfiguring the placement of services. Specifically, we suggest moving the Object Recognition service from the edge node N4 to the cloud node N6. This move is necessary because staying on the current node would have resulted in a latency that exceeds the budget. The new configuration also includes the placement of other services: the Vision Capture service on the iot node N12, the Scene Processing service on the cloud node N6, the AR Rendering service on the edge node N4, and the Display Output service on the iot node N8. This new configuration satisfies the modeled requirements, including the updated latency requirement for the Object Recognition Flow.",
+    "context": {
+      "requirements": [],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 469,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N6"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000149",
+    "intent": "Latency can relax on both chains, the Object Recognition Flow to 502 ms and the AR rendering pipeline to 518 ms; on resources, C2 needs 2.5 GB of memory minimum and the step that hands overlays to the display 4.5 vCPUs minimum.",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "The requested change was to relax the latency requirements for the Object Recognition Flow to 502 ms and the AR Rendering pipeline to 518 ms, and to ensure the Object Recognition service has at least 2.5 GB of memory and the Display Output service has at least 4.5 vCPUs. The current configuration already satisfies these updated requirements. The Object Recognition Flow's current latency is 473 ms, which is within the requested 502 ms, and the AR Rendering Flow's current latency is 482 ms, which is within the requested 518 ms. Additionally, the edge node N4 has 3.5 GB of free memory, exceeding the 2.5 GB required by the Object Recognition service, and the IoT node N8 has 3.5 vCPUs of free capacity, exceeding the 4.5 vCPUs required by the Display Output service. As a result, no reconfiguration is needed, and the current placement remains in place.",
+    "context": {
+      "requirements": [
+        {
+          "service": "AR Rendering (C4)",
+          "kpi": "cpu",
+          "comparator": "gte",
+          "baseline_value": 3.36,
+          "requested_value": 4.5,
+          "unit": "vCPU"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "kpi": "ram",
+          "comparator": "gte",
+          "baseline_value": 2.17,
+          "requested_value": 2.5,
+          "unit": "GB"
+        }
+      ],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 502,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        },
+        {
+          "flow": "AR Rendering Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 518,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C3",
+            "C4",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  },
+  {
+    "id": "ARVR-000100",
+    "intent": "If anything changes in the recognition model, the Object Recognition Flow must still finish end to end within 415 ms.",
+    "decision": "OFFLOAD -- migrate C2: N4 -> N6",
+    "explanation": "You requested that the Object Recognition Flow should still finish end to end within 415 ms if anything changes in the recognition model. However, the current configuration does not satisfy this requirement, as the flow's latency is currently 473 ms, exceeding the budget of 415 ms. To address this, a reconfiguration is proposed. The Object Recognition service will be moved from the edge node N4 to the cloud node N6. This move is necessary because staying on the current node would have resulted in a latency exceeding the budget. The new configuration satisfies the modeled requirements, including the flow latency of 415 ms for the Object Recognition Flow. With this change, the updated placement should meet your requirements.",
+    "context": {
+      "requirements": [],
+      "flows": [
+        {
+          "flow": "Object Recognition Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 415,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C2",
+            "C3",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Object Recognition (C2)",
+          "before": "N4",
+          "after": "N6"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "OFFLOAD"
+  },
+  {
+    "id": "ARVR-000160",
+    "intent": "Is a 502 ms end-to-end ceiling for the overlay rendering chain acceptable?",
+    "decision": "STAY -- no reconfiguration.",
+    "explanation": "The current configuration of your system already satisfies the updated requirement of having an end-to-end latency of 502 ms or less for the AR Rendering Flow. Specifically, the current latency of 482 ms is within the requested ceiling of 502 ms, leaving a margin of 20 ms. As a result, no reconfiguration is needed, and the existing placement remains in place.",
+    "context": {
+      "requirements": [],
+      "flows": [
+        {
+          "flow": "AR Rendering Flow",
+          "comparator": "lte",
+          "baseline_value": 500.0,
+          "requested_value": 502,
+          "unit": "ms",
+          "services": [
+            "C1",
+            "C3",
+            "C4",
+            "C5"
+          ]
+        }
+      ],
+      "placement": [
+        {
+          "service": "Vision Capture (C1)",
+          "before": "N12",
+          "after": "N12"
+        },
+        {
+          "service": "Scene Processing (C3)",
+          "before": "N6",
+          "after": "N6"
+        },
+        {
+          "service": "AR Rendering (C4)",
+          "before": "N4",
+          "after": "N4"
+        },
+        {
+          "service": "Display Output (C5)",
+          "before": "N8",
+          "after": "N8"
+        }
+      ],
+      "nodes": [
+        {
+          "node": "N12",
+          "cpu_capacity": 2.0,
+          "cpu_used_before": 0.64,
+          "ram_capacity": 2.62,
+          "ram_used_before": 1.26
+        },
+        {
+          "node": "N4",
+          "cpu_capacity": 9.0,
+          "cpu_used_before": 6.58,
+          "ram_capacity": 9.91,
+          "ram_used_before": 5.17
+        },
+        {
+          "node": "N6",
+          "cpu_capacity": 16.98,
+          "cpu_used_before": 4.28,
+          "ram_capacity": 35.55,
+          "ram_used_before": 2.95
+        },
+        {
+          "node": "N8",
+          "cpu_capacity": 8.0,
+          "cpu_used_before": 3.84,
+          "ram_capacity": 3.16,
+          "ram_used_before": 1.52
+        }
+      ],
+      "verifier_valid": true,
+      "verifier_matches_reference": true
+    },
+    "_gt_decision": "STAY"
+  }
+]
